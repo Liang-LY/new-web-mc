@@ -1,0 +1,554 @@
+/* ==========================================================================
+   Task Studio & Interactive Visual Flow Canvas
+   Uses container queries so it adapts seamlessly to full-width Console (1400px),
+   3D drawer (440px–900px), and narrow mobile (390px) with zero horizontal spill.
+   ========================================================================== */
+
+.task-studio {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  container-type: inline-size;
+  background: var(--bg);
+}
+
+/* When embedded in 3D side drawer */
+.side-drawer .task-studio { height: auto; background: transparent; }
+
+/* Runtime Banner */
+.rt-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent 60%), var(--card-bg);
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.side-drawer .rt-banner { border: 1px solid var(--card-line); border-radius: var(--radius-lg); margin-bottom: 10px; padding: 10px; }
+.rt-banner-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rt-banner-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.rt-banner-sub { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12px; }
+
+/* Main Studio 3-Pane Body */
+.task-studio-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  overflow: hidden;
+}
+
+/* Left Rail: Task List + Queue & Schedules */
+.task-sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  background: var(--nav-bg);
+  overflow: hidden;
+}
+.task-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 12px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.task-sidebar-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.task-list-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 10px 9px 12px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.task-list-item:hover { background: rgba(255, 255, 255, 0.04); border-color: var(--line); }
+.task-list-item.sel {
+  background: linear-gradient(90deg, rgba(99, 102, 241, 0.16), rgba(99, 102, 241, 0.05));
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.task-list-item.sel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 2.5px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, var(--accent-glacier), var(--accent));
+}
+.task-list-item-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.task-list-item-name { font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+.task-list-item-meta { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; }
+.task-sidebar-foot {
+  border-top: 1px solid var(--line);
+  padding: 10px 12px;
+  background: var(--panel);
+  max-height: 44%;
+  overflow-y: auto;
+}
+
+/* Right Main Area: Editor Header + Canvas/Tree + Inspector */
+.task-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.task-editor-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  background: rgba(12, 15, 22, 0.9);
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.task-editor-bar > :is(input, select, button) {
+  height: 30px;
+  padding: 0 11px;
+  line-height: 1;
+}
+.task-editor-bar > .seg { height: 30px; align-items: center; }
+.task-editor-bar > .seg > button { height: 24px; padding: 0 10px; line-height: 1; }
+.task-name-input {
+  font-size: 13.5px;
+  font-weight: 600;
+  min-width: 150px;
+  max-width: 300px;
+  flex: 1 1 160px;
+  background: var(--input-bg);
+}
+.task-subbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 14px;
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--line);
+  flex: none;
+}
+.task-subbar > :is(select, button) {
+  height: 28px;
+  padding: 0 10px;
+  line-height: 1;
+  font-size: 12px;
+}
+
+/* Editor Split: Canvas/Tree + Right Inspector */
+.task-workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  overflow: hidden;
+}
+.task-workspace.no-inspector { grid-template-columns: minmax(0, 1fr); }
+.task-canvas-pane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+.task-inspector-pane {
+  border-left: 1px solid var(--line);
+  background: var(--nav-bg);
+  overflow-y: auto;
+  padding: 14px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Interactive Visual Flow Canvas
+   ========================================================================== */
+.flow-shell {
+  position: relative;
+  flex: 1;
+  min-height: 400px;
+  overflow: hidden;
+  background-color: var(--canvas-bg);
+  background-image: radial-gradient(var(--canvas-dot) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+  user-select: none;
+  cursor: grab;
+}
+.flow-shell.panning { cursor: grabbing; }
+.flow-viewport {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Floating Canvas Controls */
+.flow-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  background: var(--hud-bg);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--hud-shadow);
+}
+.flow-toolbar button { padding: 3px 8px; font-size: 12px; background: transparent; border-color: transparent; }
+.flow-toolbar button:hover:not(:disabled) { background: var(--btn-bg); border-color: var(--line); }
+.flow-zoom-label { font-size: 11.5px; font-family: var(--mono); color: var(--muted); min-width: 42px; text-align: center; }
+
+.flow-legend {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--hud-bg);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.flow-legend-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-right: 4px; vertical-align: -1px; }
+
+/* Event Strip Overlay on Canvas */
+.flow-events-strip {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 260px);
+}
+.flow-event-chip {
+  padding: 4px 9px;
+  font-size: 11.5px;
+  border-radius: 999px;
+  background: var(--hud-bg);
+  border: 1px solid color-mix(in srgb, var(--pending) 45%, transparent);
+  color: var(--text);
+  backdrop-filter: blur(8px);
+}
+.flow-event-chip.disabled { opacity: 0.5; border-style: dashed; }
+.flow-event-chip.active {
+  background: var(--pending-soft);
+  border-color: var(--pending);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--pending) 40%, transparent);
+}
+
+/* Group Frames (Loop & If Containers) */
+.flow-group {
+  position: absolute;
+  border-radius: 12px;
+  border: 1.5px dashed color-mix(in srgb, var(--cat-flow) 42%, transparent);
+  background: color-mix(in srgb, var(--cat-flow) 5%, transparent);
+  pointer-events: none;
+}
+.flow-group.kind-if {
+  border-color: color-mix(in srgb, var(--info) 38%, transparent);
+  background: color-mix(in srgb, var(--info) 4%, transparent);
+}
+.flow-group.active {
+  border-style: solid;
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 6%, transparent);
+}
+.flow-group-tag {
+  position: absolute;
+  top: -11px;
+  left: 12px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--cat-flow) 45%, transparent);
+  color: var(--cat-flow);
+  white-space: nowrap;
+}
+.flow-group.kind-if .flow-group-tag {
+  border-color: color-mix(in srgb, var(--info) 45%, transparent);
+  color: var(--info);
+}
+
+/* SVG Edges */
+.flow-svg { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.flow-edge-path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke 160ms ease, opacity 160ms ease; }
+.flow-edge-path.dashed { stroke-dasharray: 6 4; }
+.flow-edge-path.live { stroke-width: 2.6; stroke-dasharray: 8 5; animation: flowDash 0.9s linear infinite; }
+@keyframes flowDash { to { stroke-dashoffset: -26; } }
+.flow-edge-badge-bg {
+  fill: var(--panel);
+  stroke-width: 1;
+}
+.flow-edge-badge-txt {
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+/* Node Cards */
+.gnode {
+  position: absolute;
+  width: 248px;
+  padding: 10px 12px 10px 14px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 55%), var(--gnode-bg);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  cursor: grab;
+  font-size: 12px;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+}
+.gnode::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--node-cat, var(--accent));
+}
+.gnode:hover { border-color: color-mix(in srgb, var(--node-cat, var(--accent)) 65%, var(--line-strong)); }
+.gnode.sel {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft), 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+.gnode.cur {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 9%, var(--gnode-bg));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 28%, transparent), 0 10px 26px rgba(0, 0, 0, 0.42);
+}
+.gnode.st-waiting { border-color: var(--pending); box-shadow: 0 0 0 2px var(--pending-soft); }
+.gnode.st-failed { border-color: var(--err); box-shadow: 0 0 0 2px var(--err-soft); }
+.gnode.st-done { border-color: color-mix(in srgb, var(--ok) 45%, var(--line-strong)); }
+
+.gnode.start {
+  width: 112px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  background: var(--gnode-start-bg);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  font-weight: 600;
+  cursor: default;
+}
+.gnode.start::before { display: none; }
+
+.gnode-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.gnode-ico {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: color-mix(in srgb, var(--node-cat, var(--accent)) 16%, transparent);
+  color: var(--node-cat, var(--accent));
+}
+.gnode-ico svg { width: 13px; height: 13px; }
+.gnode-title { font-weight: 600; font-size: 12.5px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+.gnode-summary { font-size: 11.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gnode-foot { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-2); margin-top: 1px; }
+.gnode-prog { flex: 1; height: 4px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.gnode-prog > span { display: block; height: 100%; background: var(--ok); border-radius: 99px; transition: width 200ms ease; }
+.gnode-state-pill { font-size: 10px; padding: 0 5px; line-height: 16px; border-radius: 999px; font-weight: 600; flex: none; }
+.gnode-state-pill.done { color: var(--ok); background: var(--ok-soft); }
+.gnode-state-pill.running { color: var(--info); background: var(--info-soft); }
+.gnode-state-pill.waiting { color: var(--pending); background: var(--pending-soft); }
+.gnode-state-pill.failed { color: var(--err); background: var(--err-soft); }
+.gnode-state-pill.skipped { color: var(--muted); background: var(--surface-3); }
+
+/* Breakpoint Toggle Dot (Shared in Flow Canvas & Step List) */
+.bpdot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--err) 55%, var(--muted));
+  background: transparent;
+  flex: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, transform 120ms ease, border-color 120ms ease;
+}
+.bpdot:hover { border-color: var(--err); transform: scale(1.15); }
+.bp .bpdot, .bpdot.on { background: var(--err); border-color: var(--err); box-shadow: 0 0 6px var(--err); }
+
+/* Empty Canvas Quick-Start */
+.flow-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.flow-empty-card {
+  max-width: 440px;
+  text-align: center;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  border: 1px dashed var(--line-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.quick-starters { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 4px; }
+
+/* ==========================================================================
+   Structured Step Tree (List View)
+   ========================================================================== */
+.steplist-wrap { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; }
+.steplist { display: flex; flex-direction: column; gap: 5px; }
+.step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px 8px 12px;
+  border: 1px solid var(--card-line);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+.step.step-row { align-items: flex-start; min-width: 0; }
+.step.step-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--node-cat, var(--accent));
+}
+.step:hover { border-color: var(--line-strong); }
+.step.sel { border-color: var(--accent); background: var(--active-bg); }
+.step.cur { background: var(--step-cur-bg); border-color: var(--ok); }
+.step-row .bpdot { margin-top: 5px; }
+.step-content { display: flex; flex: 1; min-width: 0; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; }
+.step-copy { flex: 1 1 12em; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.step-heading { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.step-branch {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 0 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.step-branch.then { color: var(--ok); background: var(--ok-soft); }
+.step-branch.else { color: var(--err); background: var(--err-soft); }
+.step-branch.body { color: var(--cat-flow); background: var(--pending-soft); }
+.step-heading b, .step-summary, .step-row .prog { min-width: 0; overflow-wrap: anywhere; }
+.step-summary { font-size: 12px; }
+.step .prog { margin-left: auto; font-size: 11.5px; font-family: var(--mono); color: var(--text-2); }
+.step-inline-bar { width: 100%; height: 3px; border-radius: 99px; background: var(--surface-3); overflow: hidden; margin-top: 4px; }
+.step-inline-bar > span { display: block; height: 100%; background: var(--ok); }
+
+/* ==========================================================================
+   Step Inspector, Events & Auth Panels
+   ========================================================================== */
+.inspector { display: flex; flex-direction: column; gap: 10px; }
+.inspector-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.inspector-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+}
+.inspector-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.inspector .field { grid-template-columns: min(98px, 34%) minmax(0, 1fr); }
+.inspector .field :is(input, select) { max-width: 100%; }
+
+.task-subpage { flex: 1; min-height: 0; overflow-y: auto; padding: 16px; }
+.task-subpage-inner { max-width: 780px; display: flex; flex-direction: column; gap: 12px; }
+.task-empty-center {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.task-empty { align-items: flex-start; padding: 18px; max-width: 420px; }
+.task-empty .primary { margin-top: 6px; }
+
+/* Queue Card */
+.queue-head { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12.5px; }
+.queue-body { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+
+/* Container Queries for Narrow / Drawer / Mobile Embedding */
+@container (max-width: 960px) {
+  .task-studio-body { grid-template-columns: minmax(0, 1fr); overflow-y: auto; }
+  .task-sidebar { border-right: 0; border-bottom: 1px solid var(--line); max-height: 220px; }
+  .task-main { overflow: visible; }
+  .task-workspace { grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .task-inspector-pane { border-left: 0; border-top: 1px solid var(--line); overflow: visible; }
+  .flow-shell { height: 420px; flex: none; }
+}
+@container (max-width: 520px) {
+  .task-editor-bar, .task-subbar { padding: 8px 10px; }
+  .steplist-wrap { padding: 8px; }
+  .task-inspector-pane { padding: 10px; }
+  .task-name-input { max-width: 100%; }
+}

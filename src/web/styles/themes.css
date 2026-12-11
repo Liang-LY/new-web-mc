@@ -1,0 +1,8 @@
+/* ==========================================================================
+   Extensible Skin Layer (设置 → 显示).
+   - Default flagship skin ("now": Obsidian Dark) lives in `app.css` :root.
+   - Custom/plugin skins register via `src/web/skin.ts` (`registerSkin` /
+     `window.__mcSkins.register`), injecting semantic variable overrides onto
+     `html[data-skin="<id>"]` at runtime without touching component markup.
+   - Game-accurate geometry (.hotbar, .statusbars, .machine, .slot) stays invariant.
+   ========================================================================== */

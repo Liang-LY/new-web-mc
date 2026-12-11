@@ -1,0 +1,1609 @@
+{
+ "source": "真实 Forge 1.12.2-14.23.5.2860 服务器（用户电脑 test-env/forge-1.12.2，本地），2026-09-26",
+ "method": "控制台 /setblock x y z minecraft:<block> <属性=值,...> 按状态名放置；探针客户端从服务器区块数据读回 id/meta（本地探针脚本读取区块状态）。自动转向的方块（熔炉/箱子/发射器/投掷器/侦测器）在四周全是空气的位置单独放置；会下落或需要支撑的方块放在石头上。放置后全部恢复为空气。",
+ "notReadable": "dispenser triggered=true 放置后被服务器立即复位为 false，读不到 triggered 位；树叶 decayable=true,check_decay=true 的橡树/白桦立即腐烂，未读到（云杉/丛林读到）",
+ "rows": [
+  {
+   "block": "log",
+   "props": {
+    "variant": "oak",
+    "axis": "y"
+   },
+   "id": 17,
+   "meta": 0
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "oak",
+    "axis": "x"
+   },
+   "id": 17,
+   "meta": 4
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "oak",
+    "axis": "z"
+   },
+   "id": 17,
+   "meta": 8
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "oak",
+    "axis": "none"
+   },
+   "id": 17,
+   "meta": 12
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "spruce",
+    "axis": "y"
+   },
+   "id": 17,
+   "meta": 1
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "spruce",
+    "axis": "x"
+   },
+   "id": 17,
+   "meta": 5
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "spruce",
+    "axis": "z"
+   },
+   "id": 17,
+   "meta": 9
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "spruce",
+    "axis": "none"
+   },
+   "id": 17,
+   "meta": 13
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "birch",
+    "axis": "y"
+   },
+   "id": 17,
+   "meta": 2
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "birch",
+    "axis": "x"
+   },
+   "id": 17,
+   "meta": 6
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "birch",
+    "axis": "z"
+   },
+   "id": 17,
+   "meta": 10
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "birch",
+    "axis": "none"
+   },
+   "id": 17,
+   "meta": 14
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "jungle",
+    "axis": "y"
+   },
+   "id": 17,
+   "meta": 3
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "jungle",
+    "axis": "x"
+   },
+   "id": 17,
+   "meta": 7
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "jungle",
+    "axis": "z"
+   },
+   "id": 17,
+   "meta": 11
+  },
+  {
+   "block": "log",
+   "props": {
+    "variant": "jungle",
+    "axis": "none"
+   },
+   "id": 17,
+   "meta": 15
+  },
+  {
+   "block": "log2",
+   "props": {
+    "variant": "acacia",
+    "axis": "y"
+   },
+   "id": 162,
+   "meta": 0
+  },
+  {
+   "block": "log2",
+   "props": {
+    "variant": "acacia",
+    "axis": "x"
+   },
+   "id": 162,
+   "meta": 4
+  },
+  {
+   "block": "log2",
+   "props": {
+    "variant": "acacia",
+    "axis": "z"
+   },
+   "id": 162,
+   "meta": 8
+  },
+  {
+   "block": "log2",
+   "props": {
+    "variant": "acacia",
+    "axis": "none"
+   },
+   "id": 162,
+   "meta": 12
+  },
+  {
+   "block": "log2",
+   "props": {
+    "variant": "dark_oak",
+    "axis": "y"
+   },
+   "id": 162,
+   "meta": 1
+  },
+  {
+   "block": "log2",
+   "props": {
+    "variant": "dark_oak",
+    "axis": "x"
+   },
+   "id": 162,
+   "meta": 5
+  },
+  {
+   "block": "log2",
+   "props": {
+    "variant": "dark_oak",
+    "axis": "z"
+   },
+   "id": 162,
+   "meta": 9
+  },
+  {
+   "block": "log2",
+   "props": {
+    "variant": "dark_oak",
+    "axis": "none"
+   },
+   "id": 162,
+   "meta": 13
+  },
+  {
+   "block": "planks",
+   "props": {
+    "variant": "oak"
+   },
+   "id": 5,
+   "meta": 0
+  },
+  {
+   "block": "planks",
+   "props": {
+    "variant": "spruce"
+   },
+   "id": 5,
+   "meta": 1
+  },
+  {
+   "block": "planks",
+   "props": {
+    "variant": "birch"
+   },
+   "id": 5,
+   "meta": 2
+  },
+  {
+   "block": "planks",
+   "props": {
+    "variant": "jungle"
+   },
+   "id": 5,
+   "meta": 3
+  },
+  {
+   "block": "planks",
+   "props": {
+    "variant": "acacia"
+   },
+   "id": 5,
+   "meta": 4
+  },
+  {
+   "block": "planks",
+   "props": {
+    "variant": "dark_oak"
+   },
+   "id": 5,
+   "meta": 5
+  },
+  {
+   "block": "stone",
+   "props": {
+    "variant": "stone"
+   },
+   "id": 1,
+   "meta": 0
+  },
+  {
+   "block": "stone",
+   "props": {
+    "variant": "granite"
+   },
+   "id": 1,
+   "meta": 1
+  },
+  {
+   "block": "stone",
+   "props": {
+    "variant": "smooth_granite"
+   },
+   "id": 1,
+   "meta": 2
+  },
+  {
+   "block": "stone",
+   "props": {
+    "variant": "diorite"
+   },
+   "id": 1,
+   "meta": 3
+  },
+  {
+   "block": "stone",
+   "props": {
+    "variant": "smooth_diorite"
+   },
+   "id": 1,
+   "meta": 4
+  },
+  {
+   "block": "stone",
+   "props": {
+    "variant": "andesite"
+   },
+   "id": 1,
+   "meta": 5
+  },
+  {
+   "block": "stone",
+   "props": {
+    "variant": "smooth_andesite"
+   },
+   "id": 1,
+   "meta": 6
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "white"
+   },
+   "id": 35,
+   "meta": 0
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "orange"
+   },
+   "id": 35,
+   "meta": 1
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "magenta"
+   },
+   "id": 35,
+   "meta": 2
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "light_blue"
+   },
+   "id": 35,
+   "meta": 3
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "yellow"
+   },
+   "id": 35,
+   "meta": 4
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "lime"
+   },
+   "id": 35,
+   "meta": 5
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "pink"
+   },
+   "id": 35,
+   "meta": 6
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "gray"
+   },
+   "id": 35,
+   "meta": 7
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "silver"
+   },
+   "id": 35,
+   "meta": 8
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "cyan"
+   },
+   "id": 35,
+   "meta": 9
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "purple"
+   },
+   "id": 35,
+   "meta": 10
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "blue"
+   },
+   "id": 35,
+   "meta": 11
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "brown"
+   },
+   "id": 35,
+   "meta": 12
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "green"
+   },
+   "id": 35,
+   "meta": 13
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "red"
+   },
+   "id": 35,
+   "meta": 14
+  },
+  {
+   "block": "wool",
+   "props": {
+    "color": "black"
+   },
+   "id": 35,
+   "meta": 15
+  },
+  {
+   "block": "stained_hardened_clay",
+   "props": {
+    "color": "orange"
+   },
+   "id": 159,
+   "meta": 1
+  },
+  {
+   "block": "stained_hardened_clay",
+   "props": {
+    "color": "lime"
+   },
+   "id": 159,
+   "meta": 5
+  },
+  {
+   "block": "stained_hardened_clay",
+   "props": {
+    "color": "black"
+   },
+   "id": 159,
+   "meta": 15
+  },
+  {
+   "block": "concrete",
+   "props": {
+    "color": "orange"
+   },
+   "id": 251,
+   "meta": 1
+  },
+  {
+   "block": "concrete",
+   "props": {
+    "color": "lime"
+   },
+   "id": 251,
+   "meta": 5
+  },
+  {
+   "block": "concrete",
+   "props": {
+    "color": "black"
+   },
+   "id": 251,
+   "meta": 15
+  },
+  {
+   "block": "stained_glass",
+   "props": {
+    "color": "orange"
+   },
+   "id": 95,
+   "meta": 1
+  },
+  {
+   "block": "stained_glass",
+   "props": {
+    "color": "lime"
+   },
+   "id": 95,
+   "meta": 5
+  },
+  {
+   "block": "stained_glass",
+   "props": {
+    "color": "black"
+   },
+   "id": 95,
+   "meta": 15
+  },
+  {
+   "block": "dirt",
+   "props": {
+    "variant": "dirt"
+   },
+   "id": 3,
+   "meta": 0
+  },
+  {
+   "block": "dirt",
+   "props": {
+    "variant": "coarse_dirt"
+   },
+   "id": 3,
+   "meta": 1
+  },
+  {
+   "block": "dirt",
+   "props": {
+    "variant": "podzol"
+   },
+   "id": 3,
+   "meta": 2
+  },
+  {
+   "block": "sandstone",
+   "props": {
+    "type": "sandstone"
+   },
+   "id": 24,
+   "meta": 0
+  },
+  {
+   "block": "sandstone",
+   "props": {
+    "type": "chiseled_sandstone"
+   },
+   "id": 24,
+   "meta": 1
+  },
+  {
+   "block": "sandstone",
+   "props": {
+    "type": "smooth_sandstone"
+   },
+   "id": 24,
+   "meta": 2
+  },
+  {
+   "block": "red_sandstone",
+   "props": {
+    "type": "red_sandstone"
+   },
+   "id": 179,
+   "meta": 0
+  },
+  {
+   "block": "red_sandstone",
+   "props": {
+    "type": "chiseled_red_sandstone"
+   },
+   "id": 179,
+   "meta": 1
+  },
+  {
+   "block": "red_sandstone",
+   "props": {
+    "type": "smooth_red_sandstone"
+   },
+   "id": 179,
+   "meta": 2
+  },
+  {
+   "block": "stonebrick",
+   "props": {
+    "variant": "stonebrick"
+   },
+   "id": 98,
+   "meta": 0
+  },
+  {
+   "block": "stonebrick",
+   "props": {
+    "variant": "mossy_stonebrick"
+   },
+   "id": 98,
+   "meta": 1
+  },
+  {
+   "block": "stonebrick",
+   "props": {
+    "variant": "cracked_stonebrick"
+   },
+   "id": 98,
+   "meta": 2
+  },
+  {
+   "block": "stonebrick",
+   "props": {
+    "variant": "chiseled_stonebrick"
+   },
+   "id": 98,
+   "meta": 3
+  },
+  {
+   "block": "quartz_block",
+   "props": {
+    "variant": "default"
+   },
+   "id": 155,
+   "meta": 0
+  },
+  {
+   "block": "quartz_block",
+   "props": {
+    "variant": "chiseled"
+   },
+   "id": 155,
+   "meta": 1
+  },
+  {
+   "block": "quartz_block",
+   "props": {
+    "variant": "lines_y"
+   },
+   "id": 155,
+   "meta": 2
+  },
+  {
+   "block": "quartz_block",
+   "props": {
+    "variant": "lines_x"
+   },
+   "id": 155,
+   "meta": 3
+  },
+  {
+   "block": "quartz_block",
+   "props": {
+    "variant": "lines_z"
+   },
+   "id": 155,
+   "meta": 4
+  },
+  {
+   "block": "leaves",
+   "props": {
+    "variant": "oak",
+    "decayable": "true",
+    "check_decay": "false"
+   },
+   "id": 18,
+   "meta": 0
+  },
+  {
+   "block": "leaves",
+   "props": {
+    "variant": "oak",
+    "decayable": "false",
+    "check_decay": "true"
+   },
+   "id": 18,
+   "meta": 12
+  },
+  {
+   "block": "leaves",
+   "props": {
+    "variant": "oak",
+    "decayable": "false",
+    "check_decay": "false"
+   },
+   "id": 18,
+   "meta": 4
+  },
+  {
+   "block": "leaves",
+   "props": {
+    "variant": "spruce",
+    "decayable": "true",
+    "check_decay": "true"
+   },
+   "id": 18,
+   "meta": 9
+  },
+  {
+   "block": "leaves",
+   "props": {
+    "variant": "spruce",
+    "decayable": "true",
+    "check_decay": "false"
+   },
+   "id": 18,
+   "meta": 1
+  },
+  {
+   "block": "leaves",
+   "props": {
+    "variant": "spruce",
+    "decayable": "false",
+    "check_decay": "true"
+   },
+   "id": 18,
+   "meta": 13
+  },
+  {
+   "block": "leaves",
+   "props": {
+    "variant": "spruce",
+    "decayable": "false",
+    "check_decay": "false"
+   },
+   "id": 18,
+   "meta": 5
+  },
+  {
+   "block": "leaves",
+   "props": {
+    "variant": "birch",
+    "decayable": "true",
+    "check_decay": "false"
+   },
+   "id": 18,
+   "meta": 2
+  },
+  {
+   "block": "leaves",
+   "props": {
+    "variant": "birch",
+    "decayable": "false",
+    "check_decay": "true"
+   },
+   "id": 18,
+   "meta": 14
+  },
+  {
+   "block": "leaves",
+   "props": {
+    "variant": "birch",
+    "decayable": "false",
+    "check_decay": "false"
+   },
+   "id": 18,
+   "meta": 6
+  },
+  {
+   "block": "leaves",
+   "props": {
+    "variant": "jungle",
+    "decayable": "true",
+    "check_decay": "true"
+   },
+   "id": 18,
+   "meta": 11
+  },
+  {
+   "block": "leaves",
+   "props": {
+    "variant": "jungle",
+    "decayable": "true",
+    "check_decay": "false"
+   },
+   "id": 18,
+   "meta": 3
+  },
+  {
+   "block": "leaves",
+   "props": {
+    "variant": "jungle",
+    "decayable": "false",
+    "check_decay": "true"
+   },
+   "id": 18,
+   "meta": 15
+  },
+  {
+   "block": "leaves",
+   "props": {
+    "variant": "jungle",
+    "decayable": "false",
+    "check_decay": "false"
+   },
+   "id": 18,
+   "meta": 7
+  },
+  {
+   "block": "leaves2",
+   "props": {
+    "variant": "acacia",
+    "decayable": "false",
+    "check_decay": "false"
+   },
+   "id": 161,
+   "meta": 4
+  },
+  {
+   "block": "leaves2",
+   "props": {
+    "variant": "dark_oak",
+    "decayable": "false",
+    "check_decay": "false"
+   },
+   "id": 161,
+   "meta": 5
+  },
+  {
+   "block": "pumpkin",
+   "props": {
+    "facing": "north"
+   },
+   "id": 86,
+   "meta": 2
+  },
+  {
+   "block": "pumpkin",
+   "props": {
+    "facing": "south"
+   },
+   "id": 86,
+   "meta": 0
+  },
+  {
+   "block": "pumpkin",
+   "props": {
+    "facing": "west"
+   },
+   "id": 86,
+   "meta": 1
+  },
+  {
+   "block": "pumpkin",
+   "props": {
+    "facing": "east"
+   },
+   "id": 86,
+   "meta": 3
+  },
+  {
+   "block": "lit_pumpkin",
+   "props": {
+    "facing": "east"
+   },
+   "id": 91,
+   "meta": 3
+  },
+  {
+   "block": "hay_block",
+   "props": {
+    "axis": "x"
+   },
+   "id": 170,
+   "meta": 4
+  },
+  {
+   "block": "hay_block",
+   "props": {
+    "axis": "y"
+   },
+   "id": 170,
+   "meta": 0
+  },
+  {
+   "block": "hay_block",
+   "props": {
+    "axis": "z"
+   },
+   "id": 170,
+   "meta": 8
+  },
+  {
+   "block": "bone_block",
+   "props": {
+    "axis": "x"
+   },
+   "id": 216,
+   "meta": 4
+  },
+  {
+   "block": "bone_block",
+   "props": {
+    "axis": "y"
+   },
+   "id": 216,
+   "meta": 0
+  },
+  {
+   "block": "bone_block",
+   "props": {
+    "axis": "z"
+   },
+   "id": 216,
+   "meta": 8
+  },
+  {
+   "block": "purpur_pillar",
+   "props": {
+    "axis": "x"
+   },
+   "id": 202,
+   "meta": 4
+  },
+  {
+   "block": "purpur_pillar",
+   "props": {
+    "axis": "y"
+   },
+   "id": 202,
+   "meta": 0
+  },
+  {
+   "block": "purpur_pillar",
+   "props": {
+    "axis": "z"
+   },
+   "id": 202,
+   "meta": 8
+  },
+  {
+   "block": "prismarine",
+   "props": {
+    "variant": "prismarine"
+   },
+   "id": 168,
+   "meta": 0
+  },
+  {
+   "block": "prismarine",
+   "props": {
+    "variant": "prismarine_bricks"
+   },
+   "id": 168,
+   "meta": 1
+  },
+  {
+   "block": "prismarine",
+   "props": {
+    "variant": "dark_prismarine"
+   },
+   "id": 168,
+   "meta": 2
+  },
+  {
+   "block": "sponge",
+   "props": {
+    "wet": "false"
+   },
+   "id": 19,
+   "meta": 0
+  },
+  {
+   "block": "sponge",
+   "props": {
+    "wet": "true"
+   },
+   "id": 19,
+   "meta": 1
+  },
+  {
+   "block": "stone_slab",
+   "props": {
+    "half": "bottom",
+    "variant": "stone"
+   },
+   "id": 44,
+   "meta": 0
+  },
+  {
+   "block": "stone_slab",
+   "props": {
+    "half": "bottom",
+    "variant": "sandstone"
+   },
+   "id": 44,
+   "meta": 1
+  },
+  {
+   "block": "stone_slab",
+   "props": {
+    "half": "bottom",
+    "variant": "cobblestone"
+   },
+   "id": 44,
+   "meta": 3
+  },
+  {
+   "block": "stone_slab",
+   "props": {
+    "half": "bottom",
+    "variant": "brick"
+   },
+   "id": 44,
+   "meta": 4
+  },
+  {
+   "block": "stone_slab",
+   "props": {
+    "half": "bottom",
+    "variant": "stone_brick"
+   },
+   "id": 44,
+   "meta": 5
+  },
+  {
+   "block": "stone_slab",
+   "props": {
+    "half": "bottom",
+    "variant": "nether_brick"
+   },
+   "id": 44,
+   "meta": 6
+  },
+  {
+   "block": "stone_slab",
+   "props": {
+    "half": "bottom",
+    "variant": "quartz"
+   },
+   "id": 44,
+   "meta": 7
+  },
+  {
+   "block": "stone_slab",
+   "props": {
+    "half": "top",
+    "variant": "stone"
+   },
+   "id": 44,
+   "meta": 8
+  },
+  {
+   "block": "stone_slab",
+   "props": {
+    "half": "top",
+    "variant": "sandstone"
+   },
+   "id": 44,
+   "meta": 9
+  },
+  {
+   "block": "stone_slab",
+   "props": {
+    "half": "top",
+    "variant": "cobblestone"
+   },
+   "id": 44,
+   "meta": 11
+  },
+  {
+   "block": "stone_slab",
+   "props": {
+    "half": "top",
+    "variant": "brick"
+   },
+   "id": 44,
+   "meta": 12
+  },
+  {
+   "block": "stone_slab",
+   "props": {
+    "half": "top",
+    "variant": "stone_brick"
+   },
+   "id": 44,
+   "meta": 13
+  },
+  {
+   "block": "stone_slab",
+   "props": {
+    "half": "top",
+    "variant": "nether_brick"
+   },
+   "id": 44,
+   "meta": 14
+  },
+  {
+   "block": "stone_slab",
+   "props": {
+    "half": "top",
+    "variant": "quartz"
+   },
+   "id": 44,
+   "meta": 15
+  },
+  {
+   "block": "wooden_slab",
+   "props": {
+    "half": "bottom",
+    "variant": "oak"
+   },
+   "id": 126,
+   "meta": 0
+  },
+  {
+   "block": "wooden_slab",
+   "props": {
+    "half": "bottom",
+    "variant": "birch"
+   },
+   "id": 126,
+   "meta": 2
+  },
+  {
+   "block": "wooden_slab",
+   "props": {
+    "half": "bottom",
+    "variant": "dark_oak"
+   },
+   "id": 126,
+   "meta": 5
+  },
+  {
+   "block": "wooden_slab",
+   "props": {
+    "half": "top",
+    "variant": "oak"
+   },
+   "id": 126,
+   "meta": 8
+  },
+  {
+   "block": "wooden_slab",
+   "props": {
+    "half": "top",
+    "variant": "birch"
+   },
+   "id": 126,
+   "meta": 10
+  },
+  {
+   "block": "wooden_slab",
+   "props": {
+    "half": "top",
+    "variant": "dark_oak"
+   },
+   "id": 126,
+   "meta": 13
+  },
+  {
+   "block": "oak_stairs",
+   "props": {
+    "facing": "east",
+    "half": "bottom"
+   },
+   "id": 53,
+   "meta": 0
+  },
+  {
+   "block": "oak_stairs",
+   "props": {
+    "facing": "east",
+    "half": "top"
+   },
+   "id": 53,
+   "meta": 4
+  },
+  {
+   "block": "oak_stairs",
+   "props": {
+    "facing": "west",
+    "half": "bottom"
+   },
+   "id": 53,
+   "meta": 1
+  },
+  {
+   "block": "oak_stairs",
+   "props": {
+    "facing": "west",
+    "half": "top"
+   },
+   "id": 53,
+   "meta": 5
+  },
+  {
+   "block": "oak_stairs",
+   "props": {
+    "facing": "south",
+    "half": "bottom"
+   },
+   "id": 53,
+   "meta": 2
+  },
+  {
+   "block": "oak_stairs",
+   "props": {
+    "facing": "south",
+    "half": "top"
+   },
+   "id": 53,
+   "meta": 6
+  },
+  {
+   "block": "oak_stairs",
+   "props": {
+    "facing": "north",
+    "half": "bottom"
+   },
+   "id": 53,
+   "meta": 3
+  },
+  {
+   "block": "oak_stairs",
+   "props": {
+    "facing": "north",
+    "half": "top"
+   },
+   "id": 53,
+   "meta": 7
+  },
+  {
+   "block": "furnace",
+   "props": {
+    "facing": "north"
+   },
+   "id": 61,
+   "meta": 2
+  },
+  {
+   "block": "lit_furnace",
+   "props": {
+    "facing": "north"
+   },
+   "id": 62,
+   "meta": 2
+  },
+  {
+   "block": "furnace",
+   "props": {
+    "facing": "south"
+   },
+   "id": 61,
+   "meta": 3
+  },
+  {
+   "block": "lit_furnace",
+   "props": {
+    "facing": "south"
+   },
+   "id": 62,
+   "meta": 3
+  },
+  {
+   "block": "furnace",
+   "props": {
+    "facing": "west"
+   },
+   "id": 61,
+   "meta": 4
+  },
+  {
+   "block": "lit_furnace",
+   "props": {
+    "facing": "west"
+   },
+   "id": 62,
+   "meta": 4
+  },
+  {
+   "block": "furnace",
+   "props": {
+    "facing": "east"
+   },
+   "id": 61,
+   "meta": 5
+  },
+  {
+   "block": "lit_furnace",
+   "props": {
+    "facing": "east"
+   },
+   "id": 62,
+   "meta": 5
+  },
+  {
+   "block": "chest",
+   "props": {
+    "facing": "north"
+   },
+   "id": 54,
+   "meta": 2
+  },
+  {
+   "block": "trapped_chest",
+   "props": {
+    "facing": "north"
+   },
+   "id": 146,
+   "meta": 2
+  },
+  {
+   "block": "chest",
+   "props": {
+    "facing": "south"
+   },
+   "id": 54,
+   "meta": 3
+  },
+  {
+   "block": "trapped_chest",
+   "props": {
+    "facing": "south"
+   },
+   "id": 146,
+   "meta": 3
+  },
+  {
+   "block": "chest",
+   "props": {
+    "facing": "west"
+   },
+   "id": 54,
+   "meta": 4
+  },
+  {
+   "block": "trapped_chest",
+   "props": {
+    "facing": "west"
+   },
+   "id": 146,
+   "meta": 4
+  },
+  {
+   "block": "chest",
+   "props": {
+    "facing": "east"
+   },
+   "id": 54,
+   "meta": 5
+  },
+  {
+   "block": "trapped_chest",
+   "props": {
+    "facing": "east"
+   },
+   "id": 146,
+   "meta": 5
+  },
+  {
+   "block": "dispenser",
+   "props": {
+    "facing": "down",
+    "triggered": "false"
+   },
+   "id": 23,
+   "meta": 0
+  },
+  {
+   "block": "dispenser",
+   "props": {
+    "facing": "up",
+    "triggered": "false"
+   },
+   "id": 23,
+   "meta": 1
+  },
+  {
+   "block": "dispenser",
+   "props": {
+    "facing": "north",
+    "triggered": "false"
+   },
+   "id": 23,
+   "meta": 2
+  },
+  {
+   "block": "dispenser",
+   "props": {
+    "facing": "south",
+    "triggered": "false"
+   },
+   "id": 23,
+   "meta": 3
+  },
+  {
+   "block": "dispenser",
+   "props": {
+    "facing": "west",
+    "triggered": "false"
+   },
+   "id": 23,
+   "meta": 4
+  },
+  {
+   "block": "dispenser",
+   "props": {
+    "facing": "east",
+    "triggered": "false"
+   },
+   "id": 23,
+   "meta": 5
+  },
+  {
+   "block": "dropper",
+   "props": {
+    "facing": "down",
+    "triggered": "false"
+   },
+   "id": 158,
+   "meta": 0
+  },
+  {
+   "block": "dropper",
+   "props": {
+    "facing": "up",
+    "triggered": "false"
+   },
+   "id": 158,
+   "meta": 1
+  },
+  {
+   "block": "dropper",
+   "props": {
+    "facing": "north",
+    "triggered": "false"
+   },
+   "id": 158,
+   "meta": 2
+  },
+  {
+   "block": "dropper",
+   "props": {
+    "facing": "south",
+    "triggered": "false"
+   },
+   "id": 158,
+   "meta": 3
+  },
+  {
+   "block": "dropper",
+   "props": {
+    "facing": "west",
+    "triggered": "false"
+   },
+   "id": 158,
+   "meta": 4
+  },
+  {
+   "block": "dropper",
+   "props": {
+    "facing": "east",
+    "triggered": "false"
+   },
+   "id": 158,
+   "meta": 5
+  },
+  {
+   "block": "observer",
+   "props": {
+    "facing": "down",
+    "powered": "false"
+   },
+   "id": 218,
+   "meta": 0
+  },
+  {
+   "block": "observer",
+   "props": {
+    "facing": "up",
+    "powered": "false"
+   },
+   "id": 218,
+   "meta": 1
+  },
+  {
+   "block": "observer",
+   "props": {
+    "facing": "north",
+    "powered": "false"
+   },
+   "id": 218,
+   "meta": 2
+  },
+  {
+   "block": "observer",
+   "props": {
+    "facing": "south",
+    "powered": "false"
+   },
+   "id": 218,
+   "meta": 3
+  },
+  {
+   "block": "observer",
+   "props": {
+    "facing": "west",
+    "powered": "false"
+   },
+   "id": 218,
+   "meta": 4
+  },
+  {
+   "block": "observer",
+   "props": {
+    "facing": "east",
+    "powered": "false"
+   },
+   "id": 218,
+   "meta": 5
+  },
+  {
+   "block": "sand",
+   "props": {
+    "variant": "sand"
+   },
+   "id": 12,
+   "meta": 0
+  },
+  {
+   "block": "sand",
+   "props": {
+    "variant": "red_sand"
+   },
+   "id": 12,
+   "meta": 1
+  },
+  {
+   "block": "concrete_powder",
+   "props": {
+    "color": "orange"
+   },
+   "id": 252,
+   "meta": 1
+  },
+  {
+   "block": "concrete_powder",
+   "props": {
+    "color": "lime"
+   },
+   "id": 252,
+   "meta": 5
+  },
+  {
+   "block": "concrete_powder",
+   "props": {
+    "color": "black"
+   },
+   "id": 252,
+   "meta": 15
+  },
+  {
+   "block": "carpet",
+   "props": {
+    "color": "orange"
+   },
+   "id": 171,
+   "meta": 1
+  },
+  {
+   "block": "carpet",
+   "props": {
+    "color": "lime"
+   },
+   "id": 171,
+   "meta": 5
+  },
+  {
+   "block": "carpet",
+   "props": {
+    "color": "black"
+   },
+   "id": 171,
+   "meta": 15
+  },
+  {
+   "block": "stone_slab2",
+   "props": {
+    "variant": "red_sandstone",
+    "half": "bottom"
+   },
+   "id": 182,
+   "meta": 0,
+   "note": "第三十轮 2026-09-30：RCON /setblock 按状态名放置，经 8788 后端 ProbeCraft12 连接收到的方块更新读回（logs/r30-real-1122-meta-stone_slab2.log）"
+  },
+  {
+   "block": "stone_slab2",
+   "props": {
+    "variant": "red_sandstone",
+    "half": "top"
+   },
+   "id": 182,
+   "meta": 8,
+   "note": "第三十轮 2026-09-30：同上"
+  }
+ ]
+}
